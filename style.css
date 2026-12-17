@@ -1,0 +1,1105 @@
+/* ==========================================================================
+   Personal Resume & Bio-data Website - Main Stylesheet (CSS3)
+   No external CSS frameworks used. Beginner-friendly & responsive.
+   ========================================================================== */
+
+/* 1. CSS Variables (Change colors here to customize the entire site theme) */
+:root {
+    --color-primary: #0f766e;       /* Deep Teal */
+    --color-primary-dark: #115e59;  /* Darker Teal for hover states */
+    --color-primary-light: #ccfbf1; /* Soft Teal tint for badges */
+    --color-navy: #0f172a;          /* Deep Slate Navy for headings & footer */
+    --color-text: #334155;          /* Main readable body text */
+    --color-text-muted: #64748b;    /* Secondary muted text */
+    --color-bg: #ffffff;            /* Main surface white */
+    --color-bg-alt: #f8fafc;        /* Soft light slate section background */
+    --color-border: #e2e8f0;        /* Clean subtle borders */
+    --color-error: #dc2626;         /* Validation error red */
+    --color-error-bg: #fef2f2;
+    --color-success: #15803d;       /* Validation success green */
+    --color-success-bg: #f0fdf4;
+
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --transition: 0.25s ease;
+    --container-width: 1120px;
+}
+
+/* 2. Global Reset & Base Typography */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3, h4 {
+    color: var(--color-navy);
+    line-height: 1.25;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* 3. Header & Responsive Navigation Bar */
+.site-header {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    gap: 1rem;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-navy);
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    transition: transform var(--transition), background-color var(--transition);
+}
+
+.brand-logo:hover .brand-mark {
+    background-color: var(--color-primary-dark);
+    transform: scale(1.05);
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.96rem;
+    color: var(--color-text);
+    position: relative;
+    transition: color var(--transition), background-color var(--transition);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: var(--color-primary);
+    background-color: var(--color-bg-alt);
+}
+
+.nav-link.active {
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+/* Mobile Hamburger Toggle Button (hidden on desktop) */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.nav-toggle:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-bg-alt);
+}
+
+.hamburger-line {
+    width: 100%;
+    height: 2.5px;
+    background-color: var(--color-navy);
+    border-radius: 2px;
+    transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Animate hamburger icon into an X when active */
+.nav-toggle.is-active .hamburger-line:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+.nav-toggle.is-active .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+.nav-toggle.is-active .hamburger-line:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* 4. Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.72rem 1.4rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.96rem;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform var(--transition), background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
+}
+
+.btn-secondary {
+    background-color: var(--color-navy);
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    background-color: #1e293b;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-navy);
+    border-color: var(--color-border);
+}
+
+.btn-outline:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background-color: var(--color-bg-alt);
+}
+
+/* 5. Hero & Page Banner Sections */
+.hero-section {
+    padding: 4.5rem 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #f0fdfa 100%);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: 0.3px;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    margin-bottom: 0.75rem;
+}
+
+.highlight-text {
+    color: var(--color-primary);
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--color-navy);
+    margin-bottom: 1rem;
+}
+
+.hero-description {
+    font-size: 1.02rem;
+    color: var(--color-text);
+    margin-bottom: 1.75rem;
+    max-width: 60ch;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.hero-photo-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.profile-frame {
+    background-color: #ffffff;
+    padding: 0.9rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    max-width: 310px;
+    width: 100%;
+    transition: transform var(--transition);
+}
+
+.profile-frame:hover {
+    transform: translateY(-4px);
+}
+
+.profile-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    margin-bottom: 0.75rem;
+}
+
+.profile-caption {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+/* Inner Page Banner (Resume, Bio-data, Contact) */
+.page-banner {
+    background: linear-gradient(135deg, #f8fafc 0%, #f0fdfa 100%);
+    border-bottom: 1px solid var(--color-border);
+    padding: 2.75rem 0;
+}
+
+.page-banner-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.page-title {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin-bottom: 0.35rem;
+}
+
+.page-subtitle {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+}
+
+/* 6. Standard Sections & Cards */
+.section {
+    padding: 4rem 0;
+}
+
+.section-alt {
+    background-color: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.section-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 2.5rem;
+}
+
+.section-title {
+    font-size: 1.85rem;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    color: var(--color-text-muted);
+}
+
+.card {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: #cbd5e1;
+}
+
+.about-grid,
+.skills-overview-grid,
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.about-card h3,
+.skill-card h3,
+.explore-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.quick-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.96rem;
+}
+
+.card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    color: var(--color-navy);
+}
+
+.tag-large {
+    padding: 0.45rem 1rem;
+    font-size: 0.92rem;
+}
+
+.card-link,
+.inline-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    transition: color var(--transition), transform var(--transition);
+}
+
+.inline-link {
+    margin-top: 0;
+    text-decoration: underline;
+}
+
+.card-link:hover {
+    color: var(--color-primary-dark);
+    transform: translateX(4px);
+}
+
+/* 7. Resume Page Styles */
+.quick-jump-bar {
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.85rem 0;
+}
+
+.quick-jump-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.jump-pill {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.jump-pill:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.resume-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.two-col-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+}
+
+.resume-heading {
+    font-size: 1.35rem;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 2px solid var(--color-primary-light);
+    position: relative;
+}
+
+.resume-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 60px;
+    height: 2px;
+    background-color: var(--color-primary);
+}
+
+.section-note {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.85rem;
+}
+
+.styled-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding-left: 1.2rem;
+    list-style: disc;
+}
+
+/* Responsive Data Table */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+}
+
+.data-table th,
+.data-table td {
+    text-align: left;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.95rem;
+}
+
+.data-table thead th {
+    background-color: var(--color-bg-alt);
+    color: var(--color-navy);
+    font-weight: 700;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Technical Skill Progress Bars */
+.skill-meter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.skill-meter-label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 0.94rem;
+    margin-bottom: 0.35rem;
+}
+
+.skill-bar-track {
+    width: 100%;
+    height: 10px;
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.skill-bar-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--color-primary) 0%, #14b8a6 100%);
+    border-radius: 999px;
+}
+
+/* Projects Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.project-item {
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+}
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.project-header h3 {
+    font-size: 1.05rem;
+}
+
+.project-year {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    background-color: var(--color-primary-light);
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.project-tech {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.6rem;
+}
+
+/* Declaration Section */
+.declaration-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+}
+
+.signature-block {
+    text-align: center;
+}
+
+.signature-line {
+    color: var(--color-text-muted);
+    margin-bottom: 0.25rem;
+}
+
+/* 8. Bio-data Page Styles */
+.biodata-card {
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.biodata-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--color-border);
+}
+
+.biodata-title-block h2 {
+    font-size: 1.65rem;
+    margin-bottom: 0.3rem;
+}
+
+.biodata-title-block p {
+    color: var(--color-text-muted);
+}
+
+.biodata-photo {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-primary);
+}
+
+.biodata-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.biodata-table th,
+.biodata-table td {
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+    text-align: left;
+}
+
+.biodata-table th {
+    width: 32%;
+    color: var(--color-navy);
+    font-weight: 700;
+    background-color: var(--color-bg-alt);
+}
+
+.optional-label {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.biodata-table .tag-list {
+    margin-top: 0;
+}
+
+.biodata-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.biodata-footer-note {
+    margin-top: 1.5rem;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-alt);
+    border-left: 4px solid var(--color-primary);
+    font-size: 0.95rem;
+}
+
+/* 9. Contact Page & Form Validation Styles */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.3fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.contact-info-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.contact-info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.35rem;
+}
+
+.contact-info-card .card-icon {
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+.contact-info-card h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+}
+
+.contact-info-card p {
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+.contact-form-card h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.4rem;
+}
+
+.form-intro {
+    font-size: 0.93rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1.25rem;
+}
+
+.required-star {
+    color: var(--color-error);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-navy);
+}
+
+.char-count {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.96rem;
+    color: var(--color-navy);
+    background-color: #ffffff;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+.form-group input.input-error,
+.form-group textarea.input-error {
+    border-color: var(--color-error);
+    background-color: var(--color-error-bg);
+}
+
+.form-group input.input-valid,
+.form-group textarea.input-valid {
+    border-color: var(--color-success);
+}
+
+.error-message {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-error);
+    min-height: 1.1em;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+.form-status {
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-status.success {
+    background-color: var(--color-success-bg);
+    border: 1px solid #86efac;
+    color: var(--color-success);
+}
+
+.form-status.error {
+    background-color: var(--color-error-bg);
+    border: 1px solid #fca5a5;
+    color: var(--color-error);
+}
+
+/* 10. Footer & Back to Top Button */
+.site-footer {
+    background-color: var(--color-navy);
+    color: #cbd5e1;
+    padding-top: 3rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1fr;
+    gap: 2rem;
+    padding-bottom: 2.25rem;
+}
+
+.site-footer h3,
+.site-footer h4 {
+    color: #ffffff;
+    margin-bottom: 0.85rem;
+}
+
+.footer-brand p {
+    font-size: 0.94rem;
+    max-width: 42ch;
+}
+
+.footer-links ul,
+.footer-contact ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.94rem;
+}
+
+.footer-links a:hover {
+    color: #5eead4;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 1.1rem 0;
+}
+
+.footer-bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+}
+
+.scroll-top-btn {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+.scroll-top-btn:hover {
+    background-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+/* 11. Subtle Entrance Animation */
+.fade-in-up {
+    animation: fadeInUp 0.6s ease both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 12. Responsive Breakpoints (Laptop, Tablet, Mobile) */
+@media (max-width: 960px) {
+    .hero-grid,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-photo-wrapper {
+        order: -1;
+    }
+
+    .about-grid,
+    .skills-overview-grid,
+    .explore-grid,
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: flex;
+    }
+
+    .primary-nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        border-bottom: 1px solid var(--color-border);
+        box-shadow: var(--shadow-md);
+        padding: 1rem 1.25rem;
+    }
+
+    .primary-nav.open {
+        display: block;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.4rem;
+    }
+
+    .nav-link {
+        display: block;
+        width: 100%;
+    }
+
+    .about-grid,
+    .skills-overview-grid,
+    .explore-grid,
+    .two-col-grid,
+    .projects-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .biodata-header {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+    }
+
+    .biodata-table th {
+        width: 42%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 3rem 0;
+    }
+
+    .section {
+        padding: 2.75rem 0;
+    }
+
+    .hero-actions .btn,
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .biodata-table th,
+    .biodata-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .biodata-table th {
+        border-bottom: none;
+        padding-bottom: 0.25rem;
+    }
+}
+
+/* 13. Print Styles (For printing Resume or Bio-data cleanly) */
+@media print {
+    .site-header,
+    .site-footer,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #cccccc;
+        break-inside: avoid;
+    }
+
+    .section {
+        padding: 1rem 0;
+    }
+}

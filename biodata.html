@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Bio-data of [Your Full Name]">
+    <title>Bio-data | [Your Full Name] - Resume &amp; Bio-data</title>
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ================= HEADER & RESPONSIVE NAVIGATION ================= -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand-logo" aria-label="Go to Home Page">
+                <span class="brand-mark" aria-hidden="true">YN</span>
+                <span class="brand-text">[Your Full Name]</span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resume.html" class="nav-link">Resume</a></li>
+                    <li><a href="biodata.html" class="nav-link active" aria-current="page">Bio-data</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main>
+        <!-- PAGE BANNER -->
+        <section class="page-banner">
+            <div class="container page-banner-inner">
+                <div>
+                    <span class="hero-badge">Personal Information</span>
+                    <h1 class="page-title">Personal Bio-data</h1>
+                    <p class="page-subtitle">Structured personal profile details for academic and formal records</p>
+                </div>
+                <div class="page-banner-actions">
+                    <button type="button" id="printPageBtn" class="btn btn-primary no-print">Print Bio-data</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BIO-DATA DOCUMENT CARD -->
+        <section class="section">
+            <div class="container">
+                <article class="card biodata-card fade-in-up">
+                    <div class="biodata-header">
+                        <div class="biodata-title-block">
+                            <h2>[Your Full Name]</h2>
+                            <p>[Your Course / Degree] &bull; [Your College / University Name]</p>
+                        </div>
+                        <div class="biodata-photo-box">
+                            <!-- TODO: Replace images/profile.jpg with your actual photo -->
+                            <img src="images/profile.jpg" alt="Profile photo placeholder for [Your Full Name]" class="biodata-photo">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="biodata-table">
+                            <tbody>
+                                <!-- TODO: Replace every bracketed placeholder with your actual personal details -->
+                                <tr>
+                                    <th scope="row">Full Name</th>
+                                    <td>[Your Full Name]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Date of Birth</th>
+                                    <td>[DD Month YYYY]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Gender</th>
+                                    <td>[Your Gender]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Nationality</th>
+                                    <td>[Your Nationality]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Languages Known</th>
+                                    <td>[e.g., English, Hindi, Regional Language (Read, Write, Speak)]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Religion <span class="optional-label">(Optional)</span></th>
+                                    <td>[Your Religion / Prefer not to say]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Marital Status <span class="optional-label">(Optional)</span></th>
+                                    <td>[e.g., Unmarried / Single]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Address</th>
+                                    <td>
+                                        [House/Flat No., Street Name, Area],<br>
+                                        [City, District, State &ndash; PIN Code],<br>
+                                        [Country]
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Hobbies</th>
+                                    <td>
+                                        <div class="tag-list">
+                                            <span class="tag">[Hobby 1, e.g., Reading]</span>
+                                            <span class="tag">[Hobby 2, e.g., Coding]</span>
+                                            <span class="tag">[Hobby 3, e.g., Music / Sports]</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Contact Details</th>
+                                    <td>
+                                        <ul class="biodata-contact-list">
+                                            <li><strong>Email:</strong> [your.email@example.com]</li>
+                                            <li><strong>Phone:</strong> [+91 00000 00000]</li>
+                                            <li><strong>LinkedIn / GitHub:</strong> [Your Profile Link (Optional)]</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="biodata-footer-note">
+                        <p><strong>Note:</strong> Need to send an inquiry or verify details? Visit the <a href="contact.html" class="inline-link">Contact Page</a> or inspect my <a href="resume.html" class="inline-link">Academic Resume</a>.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>[Your Full Name]</h3>
+                <p>Personal Resume &amp; Bio-data Website created as a college web development assignment using HTML5, CSS3, JavaScript, and jQuery.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="biodata.html">Bio-data</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li>Email: [your.email@example.com]</li>
+                    <li>Phone: [+91 00000 00000]</li>
+                    <li>Location: [Your City, State]</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; <span id="currentYear">2026</span> [Your Full Name]. All rights reserved.</p>
+                <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top">Back to Top &uarr;</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <!-- Custom JavaScript & jQuery -->
+    <script src="js/script.js"></script>
+</body>
+</html>

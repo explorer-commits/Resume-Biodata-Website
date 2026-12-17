@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Resume and Bio-data Portfolio Website - Home Page">
+    <title>Home | [Your Full Name] - Resume &amp; Bio-data</title>
+
+    <!-- External Stylesheet (Relative path for local & GitHub Pages hosting) -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ================= HEADER & RESPONSIVE NAVIGATION ================= -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand-logo" aria-label="Go to Home Page">
+                <span class="brand-mark" aria-hidden="true">YN</span>
+                <span class="brand-text">[Your Full Name]</span>
+            </a>
+
+            <!-- Mobile Hamburger Menu Button (Controlled via jQuery in script.js) -->
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+                    <li><a href="resume.html" class="nav-link">Resume</a></li>
+                    <li><a href="biodata.html" class="nav-link">Bio-data</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main>
+        <!-- HERO / WELCOME SECTION -->
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content fade-in-up">
+                    <span class="hero-badge">Welcome to My Portfolio</span>
+                    <!-- TODO: Replace [Your Full Name] and introduction with your actual details -->
+                    <h1 class="hero-title">Hello, I'm <span class="highlight-text">[Your Full Name]</span></h1>
+                    <p class="hero-subtitle">
+                        [Your Degree / Course, e.g., B.Sc. / B.Tech. Computer Science Student] at <strong>[Your College / University Name]</strong>
+                    </p>
+                    <p class="hero-description">
+                        [Write a short 2–3 line introduction about yourself here. Mention your academic focus,
+                        interest in software and web development, and what you aim to learn or build.]
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="resume.html" class="btn btn-primary">View My Resume</a>
+                        <a href="biodata.html" class="btn btn-secondary">View Bio-data</a>
+                        <a href="contact.html" class="btn btn-outline">Contact Me</a>
+                    </div>
+                </div>
+
+                <!-- PROFILE PHOTO PLACEHOLDER -->
+                <div class="hero-photo-wrapper fade-in-up">
+                    <figure class="profile-frame">
+                        <!-- TODO: Replace images/profile.jpg with your actual passport/profile photo -->
+                        <img src="images/profile.jpg" alt="Profile photo placeholder for [Your Full Name]" class="profile-image">
+                        <figcaption class="profile-caption">[Your Full Name] &bull; [Your City]</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATTRACTIVE INTRODUCTION / ABOUT SECTION -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">About Me</h2>
+                    <p class="section-subtitle">A brief introduction to my academic background and goals</p>
+                </div>
+
+                <div class="about-grid">
+                    <article class="card about-card">
+                        <h3>Who I Am</h3>
+                        <p>
+                            <!-- TODO: Replace with your personal introduction paragraph -->
+                            I am currently pursuing <strong>[Your Degree / Program Name]</strong> at
+                            <strong>[Your College / University Name]</strong>, located in <strong>[Your City, State]</strong>.
+                            I am passionate about learning modern computing fundamentals, problem solving, and creating
+                            clean, user-friendly web applications.
+                        </p>
+                    </article>
+
+                    <article class="card about-card">
+                        <h3>Academic Focus</h3>
+                        <p>
+                            <!-- TODO: Replace with your academic interests and coursework -->
+                            My coursework includes subjects such as <strong>[Subject 1, e.g., Data Structures]</strong>,
+                            <strong>[Subject 2, e.g., Web Technologies]</strong>, and <strong>[Subject 3, e.g., Database Management Systems]</strong>.
+                            I enjoy applying classroom concepts to practical mini-projects and coding assignments.
+                        </p>
+                    </article>
+
+                    <article class="card about-card">
+                        <h3>Quick Profile Details</h3>
+                        <ul class="quick-info-list">
+                            <li><strong>Degree:</strong> [Your Course &amp; Year]</li>
+                            <li><strong>Location:</strong> [Your City, State]</li>
+                            <li><strong>Email:</strong> [your.email@example.com]</li>
+                            <li><strong>Languages:</strong> [Language 1, Language 2]</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- BRIEF OVERVIEW OF SKILLS SECTION -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Skills Overview</h2>
+                    <p class="section-subtitle">Core technologies and competencies I am developing</p>
+                </div>
+
+                <div class="skills-overview-grid">
+                    <article class="card skill-card">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Web Development</h3>
+                        <p>[Describe your frontend skills, e.g., building structured and responsive pages using HTML5, CSS3, JavaScript, and jQuery.]</p>
+                        <div class="tag-list">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">jQuery</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <h3>Programming Languages</h3>
+                        <p>[List the programming languages you have learned in your college curriculum and self-study.]</p>
+                        <div class="tag-list">
+                            <!-- TODO: Replace with your actual programming languages -->
+                            <span class="tag">[Language 1]</span>
+                            <span class="tag">[Language 2]</span>
+                            <span class="tag">[Language 3]</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            </svg>
+                        </div>
+                        <h3>Tools &amp; Databases</h3>
+                        <p>[Mention tools, version control, or database skills you use for your projects and assignments.]</p>
+                        <div class="tag-list">
+                            <!-- TODO: Replace with your actual tools/databases -->
+                            <span class="tag">[Tool / DB 1]</span>
+                            <span class="tag">[Tool / DB 2]</span>
+                            <span class="tag">Git &amp; GitHub</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPLORE WEBSITE PAGES SECTION -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Explore My Portfolio</h2>
+                    <p class="section-subtitle">Navigate directly to my complete Resume, Bio-data, or Contact page</p>
+                </div>
+
+                <div class="explore-grid">
+                    <article class="card explore-card">
+                        <h3>Academic &amp; Career Resume</h3>
+                        <p>Review my career objective, educational qualifications, technical skills, projects, certifications, and achievements.</p>
+                        <a href="resume.html" class="card-link">Open Resume &rarr;</a>
+                    </article>
+
+                    <article class="card explore-card">
+                        <h3>Personal Bio-data</h3>
+                        <p>View my structured personal details including date of birth, nationality, languages known, address, and hobbies.</p>
+                        <a href="biodata.html" class="card-link">Open Bio-data &rarr;</a>
+                    </article>
+
+                    <article class="card explore-card">
+                        <h3>Get in Touch</h3>
+                        <p>Find my email, phone number, and address, or send me a message using the validated contact form.</p>
+                        <a href="contact.html" class="card-link">Open Contact &rarr;</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>[Your Full Name]</h3>
+                <p>Personal Resume &amp; Bio-data Website created as a college web development assignment using HTML5, CSS3, JavaScript, and jQuery.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="biodata.html">Bio-data</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li>Email: [your.email@example.com]</li>
+                    <li>Phone: [+91 00000 00000]</li>
+                    <li>Location: [Your City, State]</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; <span id="currentYear">2026</span> [Your Full Name]. All rights reserved.</p>
+                <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top">Back to Top &uarr;</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery CDN (Required by assignment) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <!-- Custom JavaScript & jQuery -->
+    <script src="js/script.js"></script>
+</body>
+</html>

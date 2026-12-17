@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Academic and Professional Resume of [Your Full Name]">
+    <title>Resume | [Your Full Name] - Resume &amp; Bio-data</title>
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ================= HEADER & RESPONSIVE NAVIGATION ================= -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand-logo" aria-label="Go to Home Page">
+                <span class="brand-mark" aria-hidden="true">YN</span>
+                <span class="brand-text">[Your Full Name]</span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resume.html" class="nav-link active" aria-current="page">Resume</a></li>
+                    <li><a href="biodata.html" class="nav-link">Bio-data</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main>
+        <!-- PAGE BANNER -->
+        <section class="page-banner">
+            <div class="container page-banner-inner">
+                <div>
+                    <span class="hero-badge">Curriculum Vitae</span>
+                    <h1 class="page-title">My Resume</h1>
+                    <p class="page-subtitle">[Your Full Name] &bull; [your.email@example.com] &bull; [+91 00000 00000]</p>
+                </div>
+                <div class="page-banner-actions">
+                    <button type="button" id="printPageBtn" class="btn btn-primary no-print">Print / Save PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK SECTION NAVIGATION (Smooth Scrolling via jQuery) -->
+        <section class="quick-jump-bar no-print" aria-label="Resume Sections">
+            <div class="container quick-jump-list">
+                <a href="#objective" class="jump-pill">Objective</a>
+                <a href="#education" class="jump-pill">Education</a>
+                <a href="#technical-skills" class="jump-pill">Technical Skills</a>
+                <a href="#programming-languages" class="jump-pill">Languages</a>
+                <a href="#projects" class="jump-pill">Projects</a>
+                <a href="#certifications" class="jump-pill">Certifications</a>
+                <a href="#achievements" class="jump-pill">Achievements</a>
+                <a href="#strengths" class="jump-pill">Strengths</a>
+                <a href="#declaration" class="jump-pill">Declaration</a>
+            </div>
+        </section>
+
+        <!-- RESUME SECTIONS -->
+        <section class="section">
+            <div class="container resume-stack">
+
+                <!-- 1. CAREER OBJECTIVE -->
+                <article id="objective" class="card resume-card fade-in-up">
+                    <h2 class="resume-heading">Career Objective</h2>
+                    <!-- TODO: Replace with your personal career objective -->
+                    <p>
+                        [Write a clear 2–3 sentence career objective. Example: To secure a challenging entry-level position
+                        or internship in software and web development where I can apply my academic knowledge of programming
+                        and problem solving, contribute effectively to team projects, and continuously grow my technical skills.]
+                    </p>
+                </article>
+
+                <!-- 2. EDUCATIONAL QUALIFICATIONS -->
+                <article id="education" class="card resume-card fade-in-up">
+                    <h2 class="resume-heading">Educational Qualifications</h2>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Qualification / Degree</th>
+                                    <th>School / College</th>
+                                    <th>Board / University</th>
+                                    <th>Year of Passing</th>
+                                    <th>Percentage / CGPA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- TODO: Replace each row with your actual academic records -->
+                                <tr>
+                                    <td>[Degree, e.g., B.Sc. / B.Tech. Computer Science]</td>
+                                    <td>[Your College Name]</td>
+                                    <td>[Your University Name]</td>
+                                    <td>[Expected / Year]</td>
+                                    <td>[CGPA / %]</td>
+                                </tr>
+                                <tr>
+                                    <td>[Higher Secondary / Class XII]</td>
+                                    <td>[Your Senior Secondary School Name]</td>
+                                    <td>[Board Name, e.g., CBSE / State Board]</td>
+                                    <td>[Year]</td>
+                                    <td>[Percentage %]</td>
+                                </tr>
+                                <tr>
+                                    <td>[Secondary / Class X]</td>
+                                    <td>[Your High School Name]</td>
+                                    <td>[Board Name, e.g., CBSE / State Board]</td>
+                                    <td>[Year]</td>
+                                    <td>[Percentage %]</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- 3. TECHNICAL SKILLS & 4. PROGRAMMING LANGUAGES -->
+                <div class="two-col-grid">
+                    <article id="technical-skills" class="card resume-card fade-in-up">
+                        <h2 class="resume-heading">Technical Skills</h2>
+                        <!-- TODO: Update skill names and proficiency percentages -->
+                        <div class="skill-meter-list">
+                            <div class="skill-meter-item">
+                                <div class="skill-meter-label">
+                                    <span>HTML5 &amp; Semantic Markup</span>
+                                    <span>[e.g., 90%]</span>
+                                </div>
+                                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90%"></div></div>
+                            </div>
+
+                            <div class="skill-meter-item">
+                                <div class="skill-meter-label">
+                                    <span>CSS3 &amp; Responsive Design</span>
+                                    <span>[e.g., 85%]</span>
+                                </div>
+                                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85%"></div></div>
+                            </div>
+
+                            <div class="skill-meter-item">
+                                <div class="skill-meter-label">
+                                    <span>JavaScript &amp; jQuery</span>
+                                    <span>[e.g., 80%]</span>
+                                </div>
+                                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80%"></div></div>
+                            </div>
+
+                            <div class="skill-meter-item">
+                                <div class="skill-meter-label">
+                                    <span>[Database / Tool, e.g., MySQL &amp; Git]</span>
+                                    <span>[e.g., 75%]</span>
+                                </div>
+                                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75%"></div></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="programming-languages" class="card resume-card fade-in-up">
+                        <h2 class="resume-heading">Programming Languages</h2>
+                        <p class="section-note">[Update this list with the programming languages you know and your comfort level.]</p>
+                        <ul class="styled-list">
+                            <!-- TODO: Replace with your actual programming languages -->
+                            <li><strong>[Language 1, e.g., C / C++]:</strong> [Level / Brief note, e.g., Fundamentals, OOP concepts, Data Structures]</li>
+                            <li><strong>[Language 2, e.g., Java]:</strong> [Level / Brief note, e.g., Core Java, Exception Handling]</li>
+                            <li><strong>[Language 3, e.g., Python]:</strong> [Level / Brief note, e.g., Scripting and basic problem solving]</li>
+                            <li><strong>JavaScript (ES6+):</strong> DOM manipulation, form validation, interactive UI behavior</li>
+                            <li><strong>SQL:</strong> Basic queries, table creation, joins, and data retrieval</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <!-- 5. PROJECTS -->
+                <article id="projects" class="card resume-card fade-in-up">
+                    <h2 class="resume-heading">Projects</h2>
+                    <div class="projects-grid">
+                        <!-- TODO: Replace with your actual academic or personal projects -->
+                        <div class="project-item">
+                            <div class="project-header">
+                                <h3>[Project 1 Title, e.g., Personal Resume &amp; Bio-data Website]</h3>
+                                <span class="project-year">[Year / Semester]</span>
+                            </div>
+                            <p class="project-tech"><strong>Technologies Used:</strong> HTML5, CSS3, JavaScript, jQuery</p>
+                            <p>[Write 2–3 sentences explaining what the project does, your role, and what you learned.]</p>
+                        </div>
+
+                        <div class="project-item">
+                            <div class="project-header">
+                                <h3>[Project 2 Title]</h3>
+                                <span class="project-year">[Year / Semester]</span>
+                            </div>
+                            <p class="project-tech"><strong>Technologies Used:</strong> [List Technologies]</p>
+                            <p>[Describe the objective of your second project, key features implemented, and outcome.]</p>
+                        </div>
+
+                        <div class="project-item">
+                            <div class="project-header">
+                                <h3>[Project 3 Title]</h3>
+                                <span class="project-year">[Year / Semester]</span>
+                            </div>
+                            <p class="project-tech"><strong>Technologies Used:</strong> [List Technologies]</p>
+                            <p>[Describe another academic mini-project or lab assignment you completed.]</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. CERTIFICATIONS & 7. ACHIEVEMENTS -->
+                <div class="two-col-grid">
+                    <article id="certifications" class="card resume-card fade-in-up">
+                        <h2 class="resume-heading">Certifications</h2>
+                        <ul class="styled-list">
+                            <!-- TODO: Replace with your real certificates -->
+                            <li><strong>[Certificate Name 1]</strong> &ndash; [Issuing Organization / Platform, Year]</li>
+                            <li><strong>[Certificate Name 2]</strong> &ndash; [Issuing Organization / Platform, Year]</li>
+                            <li><strong>[Certificate Name 3]</strong> &ndash; [Issuing Organization / Platform, Year]</li>
+                        </ul>
+                    </article>
+
+                    <article id="achievements" class="card resume-card fade-in-up">
+                        <h2 class="resume-heading">Achievements</h2>
+                        <ul class="styled-list">
+                            <!-- TODO: Replace with your academic or extracurricular achievements -->
+                            <li>[Achievement 1, e.g., Merit award / scholarship / coding competition rank]</li>
+                            <li>[Achievement 2, e.g., Participated in college tech fest or hackathon]</li>
+                            <li>[Achievement 3, e.g., Class representative / club coordinator role]</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <!-- 8. STRENGTHS -->
+                <article id="strengths" class="card resume-card fade-in-up">
+                    <h2 class="resume-heading">Strengths</h2>
+                    <div class="tag-list strengths-tags">
+                        <!-- TODO: Customize your personal strengths -->
+                        <span class="tag tag-large">[Strength 1, e.g., Quick Learner]</span>
+                        <span class="tag tag-large">[Strength 2, e.g., Analytical Thinking]</span>
+                        <span class="tag tag-large">[Strength 3, e.g., Team Collaboration]</span>
+                        <span class="tag tag-large">[Strength 4, e.g., Time Management]</span>
+                        <span class="tag tag-large">[Strength 5, e.g., Adaptability]</span>
+                    </div>
+                </article>
+
+                <!-- 9. DECLARATION -->
+                <article id="declaration" class="card resume-card declaration-card fade-in-up">
+                    <h2 class="resume-heading">Declaration</h2>
+                    <p>
+                        I hereby declare that all the information furnished above is true, complete, and correct to the best
+                        of my knowledge and belief.
+                    </p>
+                    <div class="declaration-footer">
+                        <div>
+                            <p><strong>Place:</strong> [Your City]</p>
+                            <p><strong>Date:</strong> [DD Month YYYY]</p>
+                        </div>
+                        <div class="signature-block">
+                            <p class="signature-line">_________________________</p>
+                            <p><strong>[Your Full Name]</strong></p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>[Your Full Name]</h3>
+                <p>Personal Resume &amp; Bio-data Website created as a college web development assignment using HTML5, CSS3, JavaScript, and jQuery.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="biodata.html">Bio-data</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li>Email: [your.email@example.com]</li>
+                    <li>Phone: [+91 00000 00000]</li>
+                    <li>Location: [Your City, State]</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; <span id="currentYear">2026</span> [Your Full Name]. All rights reserved.</p>
+                <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top">Back to Top &uarr;</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <!-- Custom JavaScript & jQuery -->
+    <script src="js/script.js"></script>
+</body>
+</html>
