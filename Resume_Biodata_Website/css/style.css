@@ -1,0 +1,1034 @@
+/* ==========================================================================
+   Resume & Bio-data Website (Athira)
+   Clean, Professional Navy-Blue & White Design + A4 Print Styles
+   ========================================================================== */
+
+:root {
+  --navy-950: #081529;
+  --navy-900: #0f2447;
+  --blue-700: #1d4ed8;
+  --blue-600: #2563eb;
+  --blue-100: #dbeafe;
+  --blue-50: #eff6ff;
+  --white: #ffffff;
+  --slate-50: #f8fafc;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-600: #475569;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --shadow-md: 0 10px 28px rgba(15, 36, 71, 0.1);
+  --transition: 0.22s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  background-color: var(--slate-50);
+  color: var(--slate-900);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(980px, 92%);
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Navigation Bar
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--navy-900);
+  box-shadow: 0 4px 14px rgba(8, 21, 41, 0.16);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 66px;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.12rem;
+}
+
+.brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--blue-600);
+  display: grid;
+  place-items: center;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--white);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.nav-toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 0.5rem 1.05rem;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background var(--transition), color var(--transition);
+}
+
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+.nav-links a.active {
+  background: var(--blue-600);
+  color: var(--white);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.25rem;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--blue-600);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--blue-700);
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--navy-900);
+  border-color: var(--slate-300);
+}
+
+.btn-outline:hover {
+  border-color: var(--navy-900);
+  background: var(--slate-50);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-outline-light:hover {
+  background: var(--white);
+  color: var(--navy-900);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* ==========================================================================
+   Home Page (index.html)
+   ========================================================================== */
+.home-hero {
+  background: linear-gradient(135deg, var(--navy-950), var(--navy-900) 58%, var(--blue-700));
+  color: var(--white);
+  padding: 4rem 0 3.5rem;
+}
+
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.75fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.home-eyebrow {
+  display: inline-block;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+}
+
+.home-hero h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.15;
+}
+
+.home-role {
+  margin: 0 0 1rem;
+  color: var(--blue-100);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.home-intro {
+  margin: 0 0 1.65rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 58ch;
+}
+
+.home-profile-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.home-avatar {
+  width: 140px;
+  height: 168px;
+  margin: 0 auto 0.9rem;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.home-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-profile-card h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.25rem;
+}
+
+.home-profile-card p {
+  margin: 0;
+  color: var(--blue-100);
+  font-size: 0.9rem;
+}
+
+.home-section {
+  padding: 3rem 0;
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.home-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.home-card-tag {
+  align-self: flex-start;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.home-card h3 {
+  margin: 0;
+  color: var(--navy-900);
+  font-size: 1.3rem;
+}
+
+.home-card p {
+  margin: 0;
+  color: var(--slate-600);
+}
+
+/* ==========================================================================
+   Action Toolbar (Resume & Bio-data)
+   ========================================================================== */
+.doc-toolbar {
+  padding: 1.05rem 0;
+  background: var(--white);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.doc-toolbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.doc-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.doc-jump a {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  color: var(--navy-900);
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition);
+}
+
+.doc-jump a:hover {
+  background: var(--blue-600);
+  color: var(--white);
+}
+
+/* ==========================================================================
+   A4 Document Sheet (Resume & Bio-data)
+   ========================================================================== */
+.sheet-wrapper {
+  padding: 2rem 0 3rem;
+}
+
+.a4-sheet {
+  background: var(--white);
+  border: 1px solid var(--slate-300);
+  box-shadow: var(--shadow-md);
+  padding: 2.35rem 2.65rem;
+  color: #111111;
+}
+
+/* Resume Header */
+.resume-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 2px solid var(--navy-900);
+  margin-bottom: 1.25rem;
+}
+
+.resume-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.resume-identity h1 {
+  margin: 0 0 0.2rem;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--navy-900);
+  line-height: 1.15;
+}
+
+.resume-subtitle {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--blue-700);
+}
+
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem 1.25rem;
+  font-size: 0.91rem;
+  color: var(--slate-800);
+}
+
+.contact-list a {
+  color: var(--blue-700);
+  text-decoration: underline;
+}
+
+.passport-photo {
+  width: 110px;
+  height: 132px;
+  border: 1.5px solid var(--navy-900);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--slate-50);
+  flex-shrink: 0;
+}
+
+.passport-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.doc-section {
+  margin-bottom: 1.25rem;
+}
+
+.doc-section:last-child {
+  margin-bottom: 0;
+}
+
+.doc-heading {
+  margin: 0 0 0.6rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1.5px solid var(--navy-900);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy-900);
+}
+
+.objective-text {
+  margin: 0;
+  text-align: justify;
+  font-size: 0.95rem;
+  color: var(--slate-800);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.doc-table th,
+.doc-table td {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--slate-300);
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc-table thead th {
+  background: var(--blue-50);
+  color: var(--navy-900);
+  font-weight: 700;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.4rem;
+}
+
+.skill-group {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+}
+
+.skill-group h3 {
+  margin: 0 0 0.2rem;
+  font-size: 0.93rem;
+  color: var(--navy-900);
+}
+
+.skill-group p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--slate-800);
+}
+
+.project-item {
+  margin-bottom: 0.85rem;
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--blue-600);
+}
+
+.project-item:last-child {
+  margin-bottom: 0;
+}
+
+.project-item h3 {
+  margin: 0 0 0.18rem;
+  font-size: 0.98rem;
+  color: var(--navy-900);
+}
+
+.project-tech {
+  margin: 0 0 0.2rem;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--blue-700);
+}
+
+.project-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--slate-800);
+}
+
+.bullet-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.93rem;
+  color: var(--slate-800);
+}
+
+.bullet-list li + li {
+  margin-top: 0.3rem;
+}
+
+/* ==========================================================================
+   Formal Bio-data Layout (biodata.html)
+   ========================================================================== */
+.bd-formal-sheet {
+  padding: 2.2rem 2.6rem;
+  font-family: "Times New Roman", Georgia, serif;
+  color: #111111;
+}
+
+.bd-formal-header {
+  text-align: center;
+  padding-bottom: 0.55rem;
+  border-bottom: 2.5px solid var(--navy-900);
+  margin-bottom: 1.1rem;
+}
+
+.bd-formal-header h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--navy-900);
+}
+
+.bd-formal-section {
+  margin-bottom: 1rem;
+}
+
+.bd-formal-section:last-child {
+  margin-bottom: 0;
+}
+
+.bd-formal-heading {
+  margin: 0 0 0.35rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #cbd5e1;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--navy-900);
+}
+
+.bd-formal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.bd-formal-table td {
+  padding: 0.42rem 0.65rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.bd-formal-table .bd-label {
+  width: 36%;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.bd-formal-table .bd-value {
+  width: 64%;
+  color: #111111;
+}
+
+.bd-formal-edu {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.bd-formal-edu th,
+.bd-formal-edu td {
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.bd-formal-edu thead th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #0f172a;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.bd-decl-box {
+  margin-top: 1.15rem;
+  padding: 0.9rem 1.05rem;
+  background: #f8fafc;
+  border-left: 3px solid var(--navy-900);
+}
+
+.bd-decl-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f172a;
+  margin-bottom: 0.35rem;
+}
+
+.bd-formal-decl-text {
+  margin: 0 0 1rem;
+  font-size: 0.94rem;
+  color: #111111;
+}
+
+.bd-formal-sign {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.bd-formal-sign-right {
+  text-align: right;
+}
+
+/* Back to Top & Footer */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: var(--navy-900);
+  color: var(--white);
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+}
+
+.back-to-top:hover {
+  background: var(--blue-600);
+}
+
+.site-footer {
+  background: var(--navy-950);
+  color: rgba(255, 255, 255, 0.82);
+  padding: 1.25rem 0;
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.1rem;
+}
+
+.footer-links a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 760px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 66px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--navy-900);
+    padding: 0.75rem 4%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .home-hero-grid,
+  .home-cards,
+  .contact-list,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .a4-sheet,
+  .bd-formal-sheet {
+    padding: 1.4rem 1.1rem;
+  }
+
+  .resume-top {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .bd-formal-table .bd-label {
+    width: 42%;
+  }
+
+  .bd-formal-table .bd-value {
+    width: 58%;
+  }
+}
+
+/* ==========================================================================
+   A4 Print Styles
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  .site-header,
+  .doc-toolbar,
+  .back-to-top,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  main,
+  .sheet-wrapper,
+  .container,
+  .a4-sheet,
+  .table-scroll {
+    display: block !important;
+    flex: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  /* Resume Print Rules */
+  .resume-top {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 10px !important;
+    break-inside: avoid !important;
+  }
+
+  .resume-identity h1 {
+    font-size: 18pt !important;
+  }
+
+  .resume-subtitle {
+    font-size: 10.5pt !important;
+    margin-bottom: 5px !important;
+  }
+
+  .contact-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 2px 12px !important;
+    font-size: 9pt !important;
+  }
+
+  .passport-photo {
+    width: 92px !important;
+    height: 110px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .doc-section {
+    margin-bottom: 9px !important;
+  }
+
+  .doc-heading {
+    font-size: 10pt !important;
+    margin-bottom: 4px !important;
+    padding-bottom: 2px !important;
+    break-after: avoid !important;
+  }
+
+  .objective-text,
+  .project-desc,
+  .bullet-list,
+  .skill-group p {
+    font-size: 9.4pt !important;
+    line-height: 1.35 !important;
+  }
+
+  .doc-table {
+    display: table !important;
+    width: 100% !important;
+    font-size: 9.2pt !important;
+    border-collapse: collapse !important;
+  }
+
+  .doc-table thead {
+    display: table-header-group !important;
+  }
+
+  .doc-table tbody {
+    display: table-row-group !important;
+  }
+
+  .doc-table tr {
+    display: table-row !important;
+  }
+
+  .doc-table th,
+  .doc-table td {
+    display: table-cell !important;
+    padding: 4px 6px !important;
+    line-height: 1.3 !important;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px 10px !important;
+  }
+
+  .skill-group {
+    padding: 5px 8px !important;
+  }
+
+  .project-item {
+    margin-bottom: 6px !important;
+  }
+
+  /* Bio-data Print Rules */
+  .bd-formal-sheet {
+    font-family: "Times New Roman", Georgia, serif !important;
+    padding: 0 !important;
+  }
+
+  .bd-formal-header {
+    padding-bottom: 5px !important;
+    margin-bottom: 10px !important;
+    break-after: avoid !important;
+  }
+
+  .bd-formal-header h1 {
+    font-size: 16pt !important;
+  }
+
+  .bd-formal-section {
+    margin-bottom: 9px !important;
+    break-inside: avoid !important;
+  }
+
+  .bd-formal-heading {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 9.2pt !important;
+    margin-bottom: 4px !important;
+    padding-bottom: 2px !important;
+    break-after: avoid !important;
+  }
+
+  .bd-formal-table,
+  .bd-formal-edu {
+    display: table !important;
+    width: 100% !important;
+    font-size: 9.8pt !important;
+    border-collapse: collapse !important;
+  }
+
+  .bd-formal-table tbody,
+  .bd-formal-edu tbody {
+    display: table-row-group !important;
+  }
+
+  .bd-formal-edu thead {
+    display: table-header-group !important;
+  }
+
+  .bd-formal-edu thead th {
+    background: #f8fafc !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bd-formal-table tr,
+  .bd-formal-edu tr {
+    display: table-row !important;
+    break-inside: avoid !important;
+  }
+
+  .bd-formal-table td,
+  .bd-formal-edu th,
+  .bd-formal-edu td {
+    display: table-cell !important;
+    padding: 3.5px 6px !important;
+    line-height: 1.3 !important;
+  }
+
+  .bd-formal-table .bd-label {
+    width: 36% !important;
+    font-weight: 700 !important;
+  }
+
+  .bd-formal-table .bd-value {
+    width: 64% !important;
+  }
+
+  .bd-decl-box {
+    background: #f8fafc !important;
+    border-left: 3px solid var(--navy-900) !important;
+    padding: 7px 10px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bd-decl-title,
+  .bd-formal-decl-text,
+  .bd-formal-sign {
+    font-size: 9.8pt !important;
+  }
+
+  tr,
+  .project-item,
+  .skill-group {
+    break-inside: avoid !important;
+  }
+}
